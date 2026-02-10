@@ -1,4 +1,4 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
 import { RiotService } from './riot.service';
 
 @Controller('riot')
@@ -9,14 +9,19 @@ export class RiotController {
   async getSoloRankBySummonerName(
     @Param('region') region: string,
     @Param('summonerName') summonerName: string,
+    @Query('tagLine') tagLine?: string,
   ) {
+    const tag = (tagLine ?? 'NA1').trim() || 'NA1';
     const summoner = await this.riotService.getSummonerByName(
       region,
       summonerName,
+      tag,
     );
+
+    console.log(summoner);
     const leagueEntries = await this.riotService.getLeagueEntries(
       region,
-      summoner.id,
+      summoner.puuid,
     );
     const soloQueue = leagueEntries.find(
       (entry: any) => entry.queueType === 'RANKED_SOLO_5x5',

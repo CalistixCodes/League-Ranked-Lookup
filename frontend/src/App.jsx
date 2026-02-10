@@ -19,6 +19,7 @@ const REGIONS = [
 
 function App() {
   const [summonerName, setSummonerName] = useState('')
+  const [tagLine, setTagLine] = useState('NA1')
   const [region, setRegion] = useState('na1')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -36,10 +37,11 @@ function App() {
     setResult(null)
 
     try {
+      const params = new URLSearchParams({ tagLine: tagLine.trim() || 'NA1' })
       const res = await fetch(
         `${API_BASE}/riot/solo-rank/${region}/${encodeURIComponent(
           summonerName.trim(),
-        )}`,
+        )}?${params}`,
       )
 
       if (!res.ok) {
@@ -80,6 +82,17 @@ function App() {
             value={summonerName}
             onChange={(e) => setSummonerName(e.target.value)}
             placeholder="e.g. Calistix"
+            disabled={loading}
+          />
+        </div>
+        <div>
+          <label htmlFor="tagLine">Tag line</label>
+          <input
+            id="tagLine"
+            type="text"
+            value={tagLine}
+            onChange={(e) => setTagLine(e.target.value)}
+            placeholder="e.g. NA1"
             disabled={loading}
           />
         </div>
